@@ -66,4 +66,4 @@ end
 
 
 gem "bootstrap", "~> 5.3.2"
-# adding bootstrap for styling use 
+# adding bootstrap for styling use
