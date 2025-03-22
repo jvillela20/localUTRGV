@@ -22,6 +22,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_18_235958) do
 
   create_table "eats", force: :cascade do |t|
     t.string "name"
+    t.string "city"
+    t.string "zip_code"
     t.string "address"
     t.string "category"
     t.text "description"

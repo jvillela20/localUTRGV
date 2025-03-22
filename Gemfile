@@ -63,3 +63,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+# adding bootstrap for styling use 
+gem 'bootstrap', '~> 5.3.2'
