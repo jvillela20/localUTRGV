@@ -64,5 +64,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
+
+gem "bootstrap", "~> 5.3.2"
 # adding bootstrap for styling use 
-gem 'bootstrap', '~> 5.3.2'
