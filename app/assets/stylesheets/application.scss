@@ -1,12 +1,34 @@
 // Sassy
 // importing bootstrap for styling 
 @import "bootstrap";
+
 .hero-custom {
-    background-color: #e6f3ff;
-    padding: 100px 20px;
-    min-height: 100vh;
-  }
-  .hero-custom h1 {
-    font-size: 48px;
-    color: #003087;
-  }
+  background-color: #e6f3ff;
+  padding: 100px 20px;
+  min-height: 100vh;
+}
+
+.hero-custom h1 {
+  font-size: 48px;
+  color: #003087;
+}
+
+.features {
+  background-color: #f8f9fa;
+  padding: 50px 0;
+}
+
+.features h3 {
+  color: #003087;
+}
+
+.features p {
+  color: #555;
+}
+
+.footer {
+  background-color: #343a40;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
