@@ -1,3 +1,12 @@
 // Sassy
 // importing bootstrap for styling 
 @import "bootstrap";
+.hero-custom {
+    background-color: #e6f3ff;
+    padding: 100px 20px;
+    min-height: 100vh;
+  }
+  .hero-custom h1 {
+    font-size: 48px;
+    color: #003087;
+  }
