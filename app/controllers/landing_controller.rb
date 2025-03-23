@@ -1,6 +1,6 @@
 # This is the controller for our landing page.
 class LandingController < ApplicationController
-allow_unauthenticated_access only: %i[ index ]
+    skip_before_action :require_authentication, only: [:index]
 
     def index
     end
