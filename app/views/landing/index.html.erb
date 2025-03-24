@@ -9,7 +9,7 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link active" href="#">Home</a>
+          <a class="nav-link active" href="<%= root_path %>#">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Explore</a>
@@ -17,6 +17,17 @@
         <li class="nav-item">
           <a class="nav-link" href="#">Contact</a>
         </li>
+        
+        <% if authenticated? %>
+          <li>
+            <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
+          </li>
+
+        <% else %>
+          <li><a href="<%= new_session_path %>">Sign In</a></li>
+          <li><a href="<%= signup_path %>">Sign Up</a></li>
+        <% end %>
+
       </ul>
     </div>
   </div>

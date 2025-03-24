@@ -24,7 +24,7 @@
       <ul>
         <li><a href="<%= root_path %>">Home</a></li>
 
-        <% if authenticated? %>
+        <% if authenticated? %> 
           <li>
             <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
           </li>

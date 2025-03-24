@@ -1,6 +1,5 @@
 class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [:new, :create]
-  
   def new
     @user = User.new
   end
@@ -8,13 +7,23 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save
-      start_new_session_for(@user)
-      redirect_to root_path, notice: "Signed up successfully!"
+      UserMailer.with(user: @user).verification_email.deliver_later
+      redirect_to new_session_path, notice: "User created successfully. Please check your email to verify your account."
     else
-      render :new, status: :unprocessable_entity
+      render :new
     end
   end
-
+=begin
+  def verify
+    user = User.find_by(verification_token: params[:verification_token])
+    if user
+      user.verify!
+      redirect_to new_session_path, notice: "Your email has been verified. Please sign in."
+    else
+      redirect_to new_session_path, alert: "Invalid verification token."
+    end
+  end
+=end
   private
 
   def user_params
