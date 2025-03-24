@@ -22,6 +22,9 @@ gem "jbuilder"
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
+# Use Google https://github.com/googleapis/google-api-ruby-client/blob/main/samples/cli/lib/samples/calendar.rb
+#gem 'google-apis-calendar_v3', '~> 0.5.0'
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
