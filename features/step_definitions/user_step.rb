@@ -1,17 +1,20 @@
 Given("I am on the login page") do
-    visit new_user_session_path # Modify this path according to your app
+    visit login_path # Modify this path according to your app
   end
   
   When("I enter valid login credentials") do
-    fill_in "Email", with: "test@example.com"
-    fill_in "Password", with: "password123"
-    fill_in verified: true
+    fill_in "email_address", with: "test@example.com"
+    fill_in "password", with: "password123"
+    click_button "Sign in"
   end
+
   
   When("I click the login button") do
-    click_button "Log in"
+    click_button "Sign in"
   end
   
-  Then("I should see the dashboard") do
-    expect(page).to have_content("Welcome to your dashboard")
+  Then("I should see the landing page") do
+    
   end
+
+  

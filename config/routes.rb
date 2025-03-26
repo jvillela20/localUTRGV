@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get "users/new"
   get "users/create"
+  
 
   resources :users, only: [:new, :create] do
     get 'verify/:verification_token', to: 'users#verify', as: 'verify'
