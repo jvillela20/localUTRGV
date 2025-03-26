@@ -2,12 +2,12 @@
 
 When first opening the repository run the following commands:
 
-Dowload Gemfile -> bundle install
-Bootstrap styling -> rails assets:precompile
-To run server -> rails s or bin/rails server
-Activate Dummy acounts -> bin/rails db:fixtures:load
-Authentication -> bin/rails generate migration AddUniqueConstraintToUsersEmail
-Submit generate changes -> bin/rails db:migrate
+* Dowload Gemfile -> bundle install
+* Bootstrap styling -> rails assets:precompile
+* To run server -> rails s or bin/rails server
+* Activate Dummy acounts -> bin/rails db:fixtures:load
+* Authentication -> bin/rails generate migration AddUniqueConstraintToUsersEmail
+* Submit generate changes -> bin/rails db:migrate
 
 😠
 😺
