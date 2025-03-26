@@ -13,8 +13,5 @@ Given("I am on the login page") do
     click_button "Sign in"
   end
   
-  Then("I should see the landing page") do
-    
-  end
 
   
