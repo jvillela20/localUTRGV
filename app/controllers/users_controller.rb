@@ -1,4 +1,6 @@
 class UsersController < ApplicationController
+  # Delete the line below this comment before publicly deploying it
+  skip_forgery_protection only: [:create]
   skip_before_action :require_authentication, only: [:new, :create]
 
   def new
@@ -20,6 +22,7 @@ class UsersController < ApplicationController
     end
   end
 =begin
+
     if @user.save
       UserMailer.with(user: @user).verification_email.deliver_later
       redirect_to new_session_path, notice: "User created successfully. Please check your email to verify your account."
@@ -38,6 +41,7 @@ class UsersController < ApplicationController
       redirect_to new_session_path, alert: "Invalid verification token."
     end
   end
+
 =end
   private
 
