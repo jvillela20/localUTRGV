@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_23_234559) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_26_215434) do
   create_table "drinks", force: :cascade do |t|
     t.string "name"
     t.string "address"
