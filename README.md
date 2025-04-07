@@ -1,19 +1,26 @@
 # README
 
-When first opening the repository run the following commands:
+
+# When first opening the repository run the following commands:
 
 * Dowload Gemfile -> bundle install
 * Bootstrap styling -> rails assets:precompile
-* To run server -> rails s or bin/rails server
 * Activate Dummy acounts -> bin/rails db:fixtures:load
-* Authentication -> bin/rails generate migration AddUniqueConstraintToUsersEmail
 * Submit generate changes -> bin/rails db:migrate
+* To run server -> rails s or bin/rails server
 
 😠
 😺
 
-maybe yes maybe not - bin/rails generate migration RenameEmailAddressToEmail
-then - bin/rails db:migrate
+# Manually verify account
+* bin/rails console
+* User.all (optional)
+* user = User.find(980190962)   the #980190962 is just the account id
+* user.update(verified: true, verification_token: nil)
+
+* To log in use
+* Email: one@example.com
+* Password: password 
 
 
 This README would normally document whatever steps are necessary to get the
