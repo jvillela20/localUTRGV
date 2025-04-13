@@ -1,103 +1,119 @@
-<!-- app/views/home/index.html.erb -->
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #00695C;">
   <div class="container">
     <a class="navbar-brand" href="/">HiddenGems</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link active" href="<%= root_path %>">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Map</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Calender</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Explore</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Contact</a>
-        </li>
-        
+        <li class="nav-item"><a class="nav-link active" href="<%= root_path %>">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Calendar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Explore</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+
         <% if authenticated? %>
           <li class="nav-item">
-            <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
+            <%= button_to "Logout", session_path, method: :delete, class: "btn btn-outline-light ms-2", data: { turbo: false } %>
           </li>
-
         <% else %>
           <li class="nav-item"><a class="nav-link" href="<%= new_session_path %>">Sign In</a></li>
           <li class="nav-item"><a class="nav-link" href="<%= signup_path %>">Sign Up</a></li>
         <% end %>
-
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- Hero Section -->
-<div class="bg-light py-5">
-  <div class="container text-center py-5">
-    <h1 class="display-4 fw-bold text-dark">Welcome to HiddenGems!</h1>
-    <p class="lead text-muted mb-4">See what the RGV has to offer.</p>
-    <a href="#" class="btn btn-primary btn-lg">Get Started</a>
+<!-- Hero -->
+<section class="text-center text-white py-5" style="background-color: #26A69A;">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to HiddenGems!</h1>
+    <p class="lead">See what the RGV has to offer.</p>
+    <a href="#" class="btn btn-light btn-lg mt-3">Get Started</a>
   </div>
-</div>
+</section>
 
-<div class="features">
-  <div class="container my-5">
+<!-- Features -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="p-4 bg-white border rounded shadow-sm feature-box">
+          <h4>Community</h4>
+          <p>Join a community to participate in future events!</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 bg-white border rounded shadow-sm feature-box">
+          <h4>Events</h4>
+          <p>Stay tuned!</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 bg-white border rounded shadow-sm feature-box">
+          <h4>Resources</h4>
+          <p>Find what you need!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Optional Feature Cards -->
+<section class="py-5" style="background-color: #E0F2F1;">
+  <div class="container">
     <div class="row">
-      <div class="col-md-4">
-        <h3>Community</h3>
-        <p>Join a community to participate in future events!</p>
-      </div>
-      <div class="col-md-4">
-        <h3>Events</h3>
-        <p>Stay tuned!</p>
-      </div>
-      <div class="col-md-4">
-        <h3>Resources</h3>
-        <p>Find what you need!</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Optional Content Section -->
-<div class="container my-5">
-  <div class="row">
-    <div class="col-md-4">
-      <div class="card mb-4">
-        <div class="card-body">
-          <h5 class="card-title">Feature 1</h5>
-          <p class="card-text">A cool feature for the RGV community.</p>
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow feature-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Feature 1</h5>
+            <p class="card-text">A cool feature for the RGV community.</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card mb-4">
-        <div class="card-body">
-          <h5 class="card-title">Feature 2</h5>
-          <p class="card-text">Another awesome thing we offer.</p>
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow feature-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Feature 2</h5>
+            <p class="card-text">Another awesome thing we offer.</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card mb-4">
-        <div class="card-body">
-          <h5 class="card-title">Feature 3</h5>
-          <p class="card-text">Something else to explore.</p>
+      <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow feature-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Feature 3</h5>
+            <p class="card-text">Something else to explore.</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Footer -->
 <footer class="bg-dark text-white text-center py-4">
-  <p>© 2025 HiddenGems.</p>
+  <p class="mb-0">© 2025 HiddenGems</p>
 </footer>
+
+<!-- Styles -->
+<style>
+  .feature-box:hover {
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 1.5rem rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    filter: brightness(110%);
+    transition: 0.3s ease;
+  }
+</style>
