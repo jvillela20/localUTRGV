@@ -34,6 +34,8 @@ Rails.application.routes.draw do
   get "signup", to: "users#new"
   post "signup", to: "users#create"
 
+  get 'maps/nearby', to: 'maps#nearby', as: 'nearby_maps'
+
   resources :eats
   resources :events
 end

@@ -8,10 +8,9 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link active" href="<%= root_path %>">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="<%= nearby_maps_path %>">Map</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Calendar</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Explore</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
 
         <% if authenticated? %>
           <li class="nav-item">
