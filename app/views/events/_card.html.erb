@@ -8,6 +8,11 @@
       <p class="card-text text-muted"><%= event.date.strftime("%B %d, %Y %I:%M %p") %></p>
       <p class="card-text"><%= truncate(event.description, length: 100) %></p>
       <p class="card-text"><em><%= event.location %> | Organized by: <%= event.organizer %></em></p>
+
+      <% if event.user == current_user %>
+        <%= link_to "Edit", edit_event_path(event) %> |
+        <%= link_to "Delete", event_path(event), method: :delete, data: { confirm: "Are you sure?" } %>
+      <% end %>
     </div>
   </div>
 </div>

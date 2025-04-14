@@ -1,6 +1,7 @@
 class EventsController < ApplicationController
     before_action :authenticate_user! # If you're using Devise
     before_action :set_event, only: [:show, :edit, :update, :destroy]
+    before_action :require_owner, only: [:edit, :update, :destroy]
   
     def new
       @event = Event.new
@@ -12,7 +13,7 @@ class EventsController < ApplicationController
       if @event.save
         redirect_to @event, notice: 'Event was successfully created.'
       else
-        render :new
+        render :new, status: :unprocessable_entity
       end
     end
   
@@ -36,6 +37,12 @@ class EventsController < ApplicationController
     end
   
     private
+
+    def require_owner
+      unless @event.user == current_user
+        redirect_to events_path, alert: "You can only edit or delete your own events."
+      end
+    end
   
     def set_event
       @event = Event.find(params[:id])
