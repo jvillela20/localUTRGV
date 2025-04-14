@@ -1,15 +1,13 @@
+Given("I am on the landing page") do
+  visit root_path
+end
 
-Given("I am on the landing page ") do
-    pending #code for action
-  end
-  
+When("I click on the Map button") do |button_text|
+  click_link_or_button button_text
+end
 
-  When("I click on the "Map" button") do
-    pending #code
-  end
-
-  Then("I should be able to view the map") do
-    pending#code here
-  end
-
-  
+Then("I should be able to view the Map") do
+  expect(page).to have_current_path(nearby_maps_path, ignore_query: true)
+  expect(page).to have_selector("#map") # Ensure the map container is present
+  expect(page).to have_content("Discover Nearby Events") # Check for map-related content
+end
