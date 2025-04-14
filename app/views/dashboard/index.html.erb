@@ -1,10 +1,69 @@
-<h1>Welcome to Your Dashboard</h1>
+<div class="container py-5">
+  <h1 class="mb-4">Dashboard</h1>
 
-<ul>
-    <li><%= link_to "Eats Page", "#" %></li>
-    <li><%= link_to "Events Page", "#" %></li>
+  <!-- Events Link Trigger -->
+  <a class="btn btn-outline-primary mb-3" data-bs-toggle="collapse" href="#events-section" role="button" aria-expanded="false" aria-controls="events-section">
+    Events
+  </a>
+
+  <!-- Collapsible Section -->
+  <div class="collapse" id="events-section">
+    <div class="card card-body border-primary">
+      <h2 class="mb-4">Create a New Event</h2>
+      <%= form_with model: @event, url: dashboard_path, local: true, class: "mb-5" do |f| %>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <%= f.label :title, class: "form-label" %>
+            <%= f.text_field :title, class: "form-control" %>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :category, class: "form-label" %>
+            <%= f.text_field :category, class: "form-control" %>
+          </div>
+        </div>
+        <div class="mb-3">
+          <%= f.label :description, class: "form-label" %>
+          <%= f.text_area :description, rows: 3, class: "form-control" %>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <%= f.label :date, class: "form-label" %>
+            <%= f.datetime_select :date %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :location, class: "form-label" %>
+            <%= f.text_field :location, class: "form-control" %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :organizer, class: "form-label" %>
+            <%= f.text_field :organizer, class: "form-control" %>
+          </div>
+        </div>
+        <div class="mb-3">
+          <%= f.label :image_url, class: "form-label" %>
+          <%= f.text_field :image_url, class: "form-control" %>
+        </div>
+        <%= f.submit "Create Event", class: "btn btn-primary" %>
+      <% end %>
+
+      <h3 class="mb-3">Upcoming Events</h3>
+      <div class="row">
+        <%= render partial: "events/card", collection: @upcoming_events, as: :event %>
+      </div>
+
+      <h3 class="mb-3 mt-5">All Events</h3>
+      <div class="row">
+        <%= render partial: "events/card", collection: @all_events, as: :event %>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
 
     <li class="nav-item">
         <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
     </li>
-</ul>
+

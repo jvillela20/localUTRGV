@@ -1,0 +1,13 @@
+<div class="col-md-6 mb-4">
+  <div class="card h-100">
+    <% if event.image_url.present? %>
+      <img src="<%= event.image_url %>" class="card-img-top" alt="Event image">
+    <% end %>
+    <div class="card-body">
+      <h5 class="card-title"><%= event.title %></h5>
+      <p class="card-text text-muted"><%= event.date.strftime("%B %d, %Y %I:%M %p") %></p>
+      <p class="card-text"><%= truncate(event.description, length: 100) %></p>
+      <p class="card-text"><em><%= event.location %> | Organized by: <%= event.organizer %></em></p>
+    </div>
+  </div>
+</div>
