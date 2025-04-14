@@ -1,0 +1,114 @@
+<!-- Navbar (Header) -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #00695C;">
+  <div class="container">
+    <a class="navbar-brand" href="/">HiddenGems</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="<%= root_path %>">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Map</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Calendar</a>
+        </li>
+       
+        
+        
+        <% if authenticated? %>
+          <li class="nav-item">
+            <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
+          </li>
+        <% else %>
+          <li class="nav-item"><a class="nav-link" href="<%= new_session_path %>">Sign In</a></li>
+          <li class="nav-item"><a class="nav-link" href="<%= signup_path %>">Sign Up</a></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Sign Up Banner (Lighter Color) -->
+<section class="text-center text-white py-5" style="background-color: #26A69A;">
+  <div class="container">
+    <h2 class="display-4 fw-bold">Sign Up</h2>
+  </div>
+</section>
+
+<!-- Sign Up Form -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        
+        <!-- Flash Messages -->
+        <% if @user.errors.any? %>
+          <div class="alert alert-danger">
+            <h3>Please fix the following errors:</h3>
+            <ul>
+              <% @user.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <%= form_with model: @user, url: users_path, local: true do |form| %>
+          <div class="mb-3">
+            <%= form.label :email_address, "Email", class: "form-label" %>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", placeholder: "Enter your email address", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :password, "Password", class: "form-label" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter your password", maxlength: 72, class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :password_confirmation, "Confirm Password", class: "form-label" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "form-control" %>
+          </div>
+
+          <div class="d-grid mb-3">
+            <%= form.submit "Sign Up", class: "btn btn-teal" %>
+          </div>
+        <% end %>
+
+        <div class="text-center">
+          <%= link_to "Already have an account? Sign in", new_session_path, class: "text-teal" %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4">
+  <p class="mb-0">© 2025 HiddenGems</p>
+</footer>
+
+<!-- Styles -->
+<style>
+  .btn-teal {
+    background-color: #26A69A;
+    color: white;
+    border: none;
+  }
+
+  .btn-teal:hover {
+    background-color: #2bbbad;
+  }
+
+  .text-teal {
+    color: #26A69A;
+  }
+
+  .text-teal:hover {
+    color: #2bbbad;
+  }
+</style>

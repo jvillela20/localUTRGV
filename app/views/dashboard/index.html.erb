@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <h1 class="mb-4 text-left text-white" style="background-color: #26A69A; padding: 15px; border-radius: 5px;">Dashboard</h1>
+
+  <!-- Events Link Trigger -->
+  <a class="btn btn-light mb-3" data-bs-toggle="collapse" href="#events-section" role="button" aria-expanded="false" aria-controls="events-section" style="background-color: #00695C; color: white;">
+    Events
+  </a>
+
+  <!-- Collapsible Section -->
+  <div class="collapse" id="events-section">
+    <div class="card card-body border-0 shadow-lg">
+      <h2 class="mb-4 text-center" style="color: #26A69A;">Create a New Event</h2>
+      <%= form_with model: @event, url: dashboard_path, local: true, class: "mb-5" do |f| %>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <%= f.label :title, class: "form-label text-teal" %>
+            <%= f.text_field :title, class: "form-control" %>
+          </div>
+          <div class="col-md-6">
+            <%= f.label :category, class: "form-label text-teal" %>
+            <%= f.text_field :category, class: "form-control" %>
+          </div>
+        </div>
+        <div class="mb-3">
+          <%= f.label :description, class: "form-label text-teal" %>
+          <%= f.text_area :description, rows: 3, class: "form-control" %>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <%= f.label :date, class: "form-label text-teal" %>
+            <%= f.datetime_select :date, class: "form-control" %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :location, class: "form-label text-teal" %>
+            <%= f.text_field :location, class: "form-control" %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :organizer, class: "form-label text-teal" %>
+            <%= f.text_field :organizer, class: "form-control" %>
+          </div>
+        </div>
+        <div class="mb-3">
+          <%= f.label :image_url, class: "form-label text-teal" %>
+          <%= f.text_field :image_url, class: "form-control" %>
+        </div>
+        <div class="d-grid">
+          <%= f.submit "Create Event", class: "btn btn-teal" %>
+        </div>
+      <% end %>
+
+      <h3 class="mb-3 text-center" style="color: #26A69A;">Upcoming Events</h3>
+      <div class="row">
+        <%= render partial: "events/card", collection: @upcoming_events, as: :event %>
+      </div>
+
+      <h3 class="mb-3 mt-5 text-center" style="color: #26A69A;">All Events</h3>
+      <div class="row">
+        <%= render partial: "events/card", collection: @all_events, as: :event %>
+      </div>
+    </div>
+    
+
+    
+  </div>
+  <li class="nav-item">
+  <%= button_to "Logout", session_path, method: :delete, data: { turbo: false } %>
+</li>
+</div>
+
+
+
+
+
+

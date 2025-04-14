@@ -20,7 +20,7 @@ gem "dartsass-rails"
 gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
 
 # Use Google https://github.com/googleapis/google-api-ruby-client/blob/main/samples/cli/lib/samples/calendar.rb
 #gem 'google-apis-calendar_v3', '~> 0.5.0'
@@ -63,6 +63,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
+  gem 'cucumber-rails', require: false
+  gem 'database_cleaner-active_record'
   gem "capybara"
   gem "selenium-webdriver"
 end

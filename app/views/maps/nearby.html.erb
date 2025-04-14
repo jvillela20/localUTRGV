@@ -1,0 +1,111 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #00695C;">
+  <div class="container">
+    <a class="navbar-brand" href="/">HiddenGems</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="<%= root_path %>">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="<%= nearby_maps_path %>">Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Calendar</a></li>
+        
+
+        <% if authenticated? %>
+          <li class="nav-item">
+            <%= button_to "Logout", session_path, method: :delete, class: "btn btn-outline-light ms-2", data: { turbo: false } %>
+          </li>
+        <% else %>
+          <li class="nav-item"><a class="nav-link" href="<%= new_session_path %>">Sign In</a></li>
+          <li class="nav-item"><a class="nav-link" href="<%= signup_path %>">Sign Up</a></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="text-center text-white py-5" style="background-color: #26A69A;">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Discover Nearby Events</h1>
+    <p class="lead">Find what's happening around the RGV on the map.</p>
+  </div>
+</section>
+
+<!-- Map Section -->
+<div class="container py-5">
+  <div id="map" style="height: 500px;"></div>
+
+  <script>
+    function initMap() {
+      // Check if Google Maps API loaded
+      if (typeof google === 'undefined') {
+        console.error("Google Maps API failed to load.");
+        return;
+      }
+
+      const map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 26.2006, lng: -98.2300 },
+        zoom: 10,
+      });
+
+      // Ensure that markers data is present
+      const markers = <%= raw(@maps.to_json(only: [:latitude, :longitude, :name, :description])) %>;
+
+      if (!Array.isArray(markers) || markers.length === 0) {
+        console.warn("No markers to display.");
+      }
+
+      markers.forEach(marker => {
+        if (marker.latitude && marker.longitude && marker.name && marker.description) {
+          const m = new google.maps.Marker({
+            position: { lat: marker.latitude, lng: marker.longitude },
+            map: map,
+            title: marker.name,
+          });
+
+          const infowindow = new google.maps.InfoWindow({
+            content: `
+              <div>
+                <h5>${marker.name}</h5>
+                <p>${marker.description}</p>
+              </div>
+            `,
+          });
+
+          m.addListener("click", () => {
+            infowindow.open(map, m);
+          });
+        } else {
+          console.warn("Marker data is incomplete:", marker);
+        }
+      });
+    }
+
+    // Attach the callback function to the global window object
+    window.initMap = initMap;
+  </script>
+
+  <!-- Ensure async defer is used to load the map API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCM9VJkbLQEBOQlrpBH9tbZJ5cbVs2IQ00&callback=initMap" async defer></script>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4 mt-auto">
+  <p class="mb-0">© 2025 HiddenGems</p>
+</footer>
+
+<!-- Styles -->
+<style>
+  .btn:hover {
+    filter: brightness(110%);
+    transition: 0.3s ease;
+  }
+
+  #map {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+  }
+</style>

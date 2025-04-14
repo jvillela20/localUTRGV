@@ -1,6 +1,10 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # Configure 'rails notes' to inspect Cucumber files
+  config.annotations.register_directories('features')
+  config.annotations.register_extensions('feature') { |tag| /#\s*(#{tag}):?\s*(.*)$/ }
+
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Make code changes take effect immediately without server restart.
@@ -75,3 +79,6 @@ Rails.application.config.assets.configure do |env|
   env.logger = Logger.new($stdout)
   env.logger.level = Logger::ERROR
 end
+
+
+Rails.application.config.session_store :cookie_store, key: '_your_app_session', same_site: :lax
