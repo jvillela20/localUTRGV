@@ -7,6 +7,7 @@ class User < ApplicationRecord
                             format: { with: /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i, message: "must be a valid email address" }
 
   has_many :sessions, dependent: :destroy
+  has_many :events, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

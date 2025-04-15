@@ -60,10 +60,12 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
+  gem 'rspec-rails' , '~> 6.0'
   gem 'cucumber-rails', require: false
   gem 'database_cleaner-active_record'
   gem "capybara"
-  gem "selenium-webdriver"
+  gem 'selenium-webdriver', '~> 4.10'
+  gem 'webdrivers', '~> 5.3'
 end
 
 

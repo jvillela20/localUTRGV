@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_14_025750) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_15_015058) do
   create_table "drinks", force: :cascade do |t|
     t.string "name"
     t.string "address"
@@ -42,6 +42,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_14_025750) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.datetime "start_time"
+    t.datetime "end_time"
     t.index ["user_id"], name: "index_events_on_user_id"
   end
 
