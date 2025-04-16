@@ -1,6 +1,5 @@
 # README
 
-
 # When first opening the repository run the following commands:
 
 * Dowload Gemfile -> bundle install
